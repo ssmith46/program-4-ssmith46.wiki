@@ -29,15 +29,41 @@ The full list of executable commands the simulation supports, as well as possibl
 - BuyStockCommand -> (buy stocks):
      - This command allows users to buy stocks that currently have remaining shares available for purchase on the market. This is an interactive command, meaning that once it is executed, the user will be prompted for further input in order to complete its purpose.
 
-- DepositCommand -> (deposit)
-- DoneCommand -> (exit)
-- FluctuateStocksCommand -> (fluctuate stocks)
-- ListPortfolioCommand -> (list portfolio)
-- ListStocksCommand -> (see market)
-- LogoutCommand -> (logout)
-- MistakeCommand -> (an unsupported string of text)
-- OptionsCommand -> (options)
-- SellStockCommand -> (sell stocks)
-- SetSeedCommand -> (set seed)
-- WithdrawCommand -> (withdraw)
+- DepositCommand -> (deposit):
+     - This command allows users to update their trader's account balance by adding more money to their account. This is an interactive command, meaning that once it is executed, the user will be prompted for further input in order to complete its purpose.
+
+- DoneCommand -> (exit):
+     - This command allows users to end the running program that is the simulation. Upon executing this command, the simulation will end, and all entered data will be reset. This includes all traders, stocks, transactions, and fluctuations that were made during this run of the simulation.
+
+- FluctuateStocksCommand -> (fluctuate stocks):
+     - This command allows users to randomly update the stock prices of the stocks currently available on the market. This includes any stocks that have been added by users, as well as those that have been hardcoded into the program. The algorithm that fluctuates the stock prices is given below:
+          - If the price of the stock is less than $50, there is a 25% chance the fluctuation will result in a negative change. 
+          - If instead the stock price is above $1,000,000, there is a 100% chance the fluctuation will result in a negative change.
+          - Finally, if the price of the stock is between the above two mentioned values ($50 <= stockPrice <= $1,000,000), then there is a 50% chance the fluctuation will result in a negative change. 
+     - While this algorithm may not result in pure randomness, it allows the simulation to achieve a more user friendly experience, as stock prices will not grow to such large amounts, or shrink to such small amounts, that their overall dollar value becomes meaningless. 
+     - This is an interactive command, meaning that once it is executed, the user will be prompted for further input in order to complete its purpose.
+
+- ListPortfolioCommand -> (list portfolio):
+     - This command allows the user to see their current account balance, as well as the stocks that they currently own shares of. The data that gives statistics on the stocks will be presented in the form of a legible table, listing things such as the stock symbol, the last change the stock price experienced (in the form of a signed percentage), the number of shares currently owned of that specific stock, and the total worth of this invested stock amount. This command is non interactive, meaning that once it is executed, all the changes it will make will happen behind the scenes, and out of view of the user. 
+
+- ListStocksCommand -> (see market):
+     - This command is very similar to the previously mentioned "ListPortfolioCommand", but instead of listing statistics on the stocks within a trader's portfolio, the table presents the user with statistics on all the available stocks currently on the market within the simulation. This command is non interactive, meaning that once it is executed, all the changes it will make will happen behind the scenes, and out of view of the user. 
+
+- LogoutCommand -> (logout):
+     - This command switches out the currently logged in user of the simulation, and allows the user to login as either a different trader, or create a different trader account entirely. This is an interactive command, meaning that once it is executed, the user will be prompted for further input in order to complete its purpose.
+
+- MistakeCommand -> (an unsupported string of text):
+     - This command serves as the safety net, in the chance that a user enters a string of input that has no distinguishable value to the CommandFactory parsing the command for executable inputs. The user will be prompted with a friendly error message explaining that their input was not understood, and the simulation will continue as normal.
+
+- OptionsCommand -> (options):
+     - This command allows the user to see all the available commands they are able to execute within the main menu section of the simulation. This command presents the user with small descriptions about what each command does, and potential text inputs they can enter to create and execute one of these commands. 
+
+- SellStockCommand -> (sell stocks):
+     - This command allows user to sell stocks that they currently hold in their portfolio. The value of the sale that the user makes is then added to their trader's account balance as a positive value. This is an interactive command, meaning that once it is executed, the user will be prompted for further input in order to complete its purpose.
+
+- SetSeedCommand -> (set seed):
+     - This command allows users to change either the random number generator seed of the simulation, or change the market violence of the simulation. By default, the market will change with fluctuations -10% < change < +10%. This maximum fluctuation can be changed by changing the violence of the market. Whatever the market violence is set to will be the the bounds on both positive and negative changes of stock prices. This is an interactive command, meaning that once it is executed, the user will be prompted for further input in order to complete its purpose.
+
+- WithdrawCommand -> (withdraw):
+     - This command allows users to change the amount of money that they currently have in their account balance. Users will be prompted for the amount they would like to withdraw, allowing up to and including the amount of money they hold in their account. Users will be prevented from withdrawing more than this amount, as this would result in a negative value in their account. This is an interactive command, meaning that once it is executed, the user will be prompted for further input in order to complete its purpose.
 
