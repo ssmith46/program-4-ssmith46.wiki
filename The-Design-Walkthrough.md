@@ -19,7 +19,7 @@ After the user has provided some input as prompted based on the current state of
 
 The CommandFactory accomplishes this by performing string comparisons for the entered tokens, and those that correlate with executable commands. This process was designed to allow a little bit of wiggle room for the user to choose from a few options when choosing the next executable command. An example of this would be entering "show market" instead of "see market". Both of these commands seek to list the available stocks in the stock market, so the CommandFactory accepts either option and created an executable "ListStocksCommand" object. 
 
-If the user enters a series of tokens that are not currently mapped to any particular executable command, the CommandFactory will instead create a "MistakeCommand" that explains to the user that their last input was not understood. This gives the user a chance to re-enter the tokens that in an effort to find an executable command, while receiving feedback for the failed input. 
+If the user enters a series of tokens that are not currently mapped to any particular executable command, the CommandFactory will instead create a "MistakeCommand" that explains to the user that their last input was not understood. This gives the user a chance to re-enter the tokens in an effort to find an executable command, while receiving feedback for the failed input. 
 
 The full list of executable commands the simulation supports, as well as possible text to create these commands, is given below:
 
